@@ -1,0 +1,10 @@
+[theme]
+primaryColor = "#E6E6FA"  # Lavender color for the title
+backgroundColor = "#F7F7F7"  # Light grey background
+secondaryBackgroundColor = "#FFFFFF"  # White
+textColor = "#6B6B6B"  # Soft grey for text
+font = "sans serif"
+
+
+
+
