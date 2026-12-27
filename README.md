@@ -1,63 +1,52 @@
- MediBot (AI healthcare chatbot)
+# MediBot
 
-A Streamlit-based intelligent healthcare assistant that helps users analyze symptoms and provides potential diagnoses, precautionary advice, and recommendations for nearby healthcare centers or specialist doctors.
+MediBot is a Streamlit prototype for exploring how a local language model handles symptom descriptions. I worked on the Python backend as part of a two-person team.
 
-  Key Features
+**For demonstration only.** Use fictional examples. The model can produce incorrect information. This project is unsuitable for diagnosis, treatment or emergency decisions.
 
-- Accepts user input of symptoms via chat interface.
-- Uses fuzzy matching and synonym expansion for better symptom detection.
-- Interfaces with the `llama3.2:1b` model through Langchain and Ollama for natural language understanding.
-- Displays custom responses and suggestions based on symptoms.
-- Includes options for:
-  - General advice
-  - Nearby healthcare centers
-  - Specialist doctor recommendations
+## How a message moves through the app
 
-  How to Run
+1. **Input** — Streamlit collects a description in a chat interface.
+2. **Matching** — Python checks the input against symptom keywords and synonyms. The matching code uses `difflib` to handle some spelling variations.
+3. **Generation** — LangChain's `ChatOllama` sends a prompt to `llama3.2:1b` running on the local Ollama server.
+4. **Display** — Streamlit displays the response and keeps the chat history in session state.
 
-1. Install dependencies  
-   Use the provided `requirements.txt` file:
+## Which file should I open?
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+| File | Purpose |
+| --- | --- |
+| [app.py](app.py) | Main chat interface with follow-up options |
+| [app2.py](app2.py) | Simpler version of the symptom input and response flow |
+| [app3.py](app3.py) | Variant that maps generated text to specialist categories |
 
-2. Run the app  
-   Run any of the Streamlit apps, e.g.,
+Start with [app.py](app.py) to review the input checks, prompt handling and chat interface together.
 
-   ```bash
-   streamlit run app.py
-   ```
+## Run locally
 
-3. Start Ollama server (if not already running):  
-   Make sure Ollama is installed and running locally at `http://localhost:11434`.
+Install Python and [Ollama](https://ollama.com/). From the project folder, create a virtual environment.
 
-   For example, using Ollama CLI:
+```bash
+python -m venv .venv
+```
 
-   ```bash
-   ollama serve
-   ```
+Activate it with `.\.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on macOS or Linux.
 
-  Files Overview
+If Ollama is not already running, start it with `ollama serve` in a separate terminal. Then run these commands in the activated environment.
 
-- `app.py` – Full-featured chatbot with symptom validation, LLM responses, and interactive follow-up options.
-- `app2.py` – Streamlined version for symptom analysis without extra options.
-- `app3.py` – Includes additional specialist recommendation logic based on LLM analysis.
+```bash
+python -m pip install -r requirements.txt
+ollama pull llama3.2:1b
+python -m streamlit run app.py
+```
 
-  Technologies Used
+Open the local URL printed by Streamlit. To try another variant, replace `app.py` with `app2.py` or `app3.py`.
 
-- Python
-- Streamlit
-- Langchain
-- Ollama
-- LLAMA 3 model
-- difflib (for fuzzy matching)
+## Limitations
 
-  Contributors
+- Keyword matching checks vocabulary. It cannot determine whether a description is medically meaningful.
+- The app expects Ollama at `http://localhost:11434`. If the model is missing, check `ollama list` for the exact tag above.
+- The public code does not query a live map or verified provider directory. Treat any generated names or locations as unverified.
 
--Sumit Sharma
--Priya Rajput
+## Contributors
 
-  License
-
-This project is for educational and demonstration purposes.
+Sumit Sharma and Priya Rajput · Academic demonstration project.
